@@ -19,7 +19,6 @@ import {
   FLOORS,
   GOALS,
   PRESTIGE_MIN_RUN_COINS,
-  SAVE_KEY,
   SHARE_BONUS,
   UPGRADES,
   advance,
@@ -38,7 +37,6 @@ import {
   multipliers,
   newGame,
   nextMilestone,
-  offlineEarnings,
   prestige,
   prestigeShares,
   storageCap,
@@ -49,6 +47,7 @@ import {
   type GameState,
 } from "./game/engine";
 import MineScene from "./game/MineScene";
+import { loadSave, wipeSave, writeSave } from "./game/save";
 
 const short = (a: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—");
 
@@ -65,32 +64,6 @@ function clone(g: GameState): GameState {
     upgrades: [...g.upgrades],
     goalsClaimed: [...g.goalsClaimed],
   };
-}
-
-function loadSave(): { game: GameState; offline: { amount: number; hours: number } | null } {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as GameState;
-      if (parsed && parsed.version === 2 && Array.isArray(parsed.units)) {
-        const game = { ...newGame(), ...parsed };
-        const elapsed = (Date.now() - (parsed.lastSeenAt || Date.now())) / 1000;
-        game.lastSeenAt = Date.now();
-        if (elapsed > 120) {
-          const { amount, cappedSec } = offlineEarnings(game, elapsed);
-          if (amount >= 10) return { game, offline: { amount, hours: cappedSec / 3600 } };
-        }
-        return { game, offline: null };
-      }
-    }
-    // migrate the old clicker save's coins, if any
-    const legacy = Number(localStorage.getItem("sm-coins") ?? 0);
-    const game = newGame();
-    if (legacy > game.coins) game.coins = Math.floor(legacy);
-    return { game, offline: null };
-  } catch {
-    return { game: newGame(), offline: null };
-  }
 }
 
 interface Floater { id: number; x: number; text: string }
@@ -130,11 +103,7 @@ export default function MinerApp() {
 
   // autosave
   useEffect(() => {
-    const save = () => {
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify({ ...gameRef.current, lastSeenAt: Date.now() }));
-      } catch { /* storage full/blocked: game continues in memory */ }
-    };
+    const save = () => writeSave(gameRef.current);
     const iv = window.setInterval(save, 2000);
     window.addEventListener("beforeunload", save);
     return () => {
@@ -949,6 +918,7 @@ export default function MinerApp() {
               <button
                 className="primary big alt"
                 onClick={() => {
+                  wipeSave();
                   setGame(newGame());
                   setConfirmReset(false);
                   say("Save reset. Fresh mine, fresh luck.");

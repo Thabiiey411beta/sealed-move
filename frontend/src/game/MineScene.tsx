@@ -18,13 +18,19 @@ export interface SceneProps {
   burst: number;
 }
 
-interface Particle { x: number; y: number; vx: number; vy: number; life: number; text?: string }
+interface Particle { x: number; y: number; vx: number; vy: number; life: number }
+
+/** Fixed-size particle pool: zero allocation in the render loop. */
+const PARTICLE_POOL_SIZE = 64;
+function makeParticlePool(): Particle[] {
+  return Array.from({ length: PARTICLE_POOL_SIZE }, () => ({ x: 0, y: 0, vx: 0, vy: 0, life: 0 }));
+}
 
 export default function MineScene(props: SceneProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const propsRef = useRef(props);
   propsRef.current = props;
-  const particles = useRef<Particle[]>([]);
+  const particles = useRef<Particle[]>(makeParticlePool());
   const lastBurst = useRef(props.burst);
 
   useEffect(() => {
@@ -34,9 +40,13 @@ export default function MineScene(props: SceneProps) {
     if (!ctx) return;
     let raf = 0;
     const start = performance.now();
+    let lastFrame = start;
 
     const draw = (now: number) => {
       const t = (now - start) / 1000;
+      // delta-time: frame-rate independent motion (clamped after tab-away)
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
       const p = propsRef.current;
       const g = p.game;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -236,22 +246,24 @@ export default function MineScene(props: SceneProps) {
       // coin burst particles
       if (p.burst !== lastBurst.current) {
         lastBurst.current = p.burst;
-        for (let k = 0; k < 14; k++) {
-          particles.current.push({
-            x: shaftX + shaftW / 2 + (Math.random() - 0.5) * 30,
-            y: surfaceH - 16,
-            vx: (Math.random() - 0.5) * 90,
-            vy: -60 - Math.random() * 90,
-            life: 1,
-          });
+        let spawned = 0;
+        for (const pt of particles.current) {
+          if (spawned >= 14) break;
+          if (pt.life > 0) continue; // reuse dead pool slots only
+          pt.x = shaftX + shaftW / 2 + (Math.random() - 0.5) * 30;
+          pt.y = surfaceH - 16;
+          pt.vx = (Math.random() - 0.5) * 90;
+          pt.vy = -60 - Math.random() * 90;
+          pt.life = 1;
+          spawned++;
         }
       }
-      particles.current = particles.current.filter((pt) => pt.life > 0);
       for (const pt of particles.current) {
-        pt.x += pt.vx / 60;
-        pt.y += pt.vy / 60;
-        pt.vy += 260 / 60;
-        pt.life -= 1 / 55;
+        if (pt.life <= 0) continue;
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vy += 260 * dt;
+        pt.life -= dt / 0.92;
         ctx.fillStyle = `rgba(255,214,10,${Math.max(pt.life, 0)})`;
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = `rgba(138,114,0,${Math.max(pt.life, 0)})`;
