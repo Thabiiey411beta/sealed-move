@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><defs>
+<radialGradient id="coinG" cx=".35" cy=".3" r=".85">
+<stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#c98a1b"/></radialGradient>
+</defs>
+<circle cx="36" cy="36" r="31" fill="url(#coinG)" stroke="#8a5f10" stroke-width="4"/>
+<circle cx="36" cy="36" r="21" fill="none" stroke="#a8731a" stroke-width="3.4" stroke-dasharray="7 6"/>
+<path d="M36,24 v24 M44,29 c-2,-2.6 -4.8,-4 -8,-4 c-4.4,0 -7.4,2.4 -7.4,5.8 c0,8 15.4,4.4 15.4,10.8 c0,3.4 -3.4,5.8 -8,5.8 c-3.4,0 -6.4,-1.5 -8.2,-4" fill="none" stroke="#7c5510" stroke-width="4.6" stroke-linecap="round"/>
+</svg>

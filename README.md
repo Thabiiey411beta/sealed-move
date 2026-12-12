@@ -91,7 +91,7 @@ a clicker:
 - **Prestige:** cash out your empire for **Sealed Shares** (+3% production
   each, permanent). When a sealed mine is running on-chain, prestige
   cashes it out first and reveals its score with a KMS proof.
-- **Animated canvas mine scene** (miners, elevator car, warehouse, truck,
+- **PixiJS sprite mine scene** (miners, elevator car, warehouse, truck,
   coin particles), big-number formatting (K/M/B/T/Qa/Qi), autosave,
   mobile-first layout. Fully playable with no wallet.
 
@@ -137,7 +137,7 @@ just read the first move and counter it; here, that is impossible.
   `@zama-fhe/relayer-sdk` pinned to exactly 0.4.1. The idle-tycoon engine
   is pure TypeScript (`frontend/src/game/engine.ts`: floors, managers,
   bottleneck chain, research, goals, prestige, offline earnings) with an
-  animated canvas mine scene (`MineScene.tsx`); the encrypted vault is
+  PixiJS sprite mine scene with GSAP tweens (`MineScene.tsx`), Web Audio pitched SFX with combo ladder (`sfx.ts`); the encrypted vault is
   reconciled via claim / user-decrypt / cash-out with honest pending
   states. Served with COOP/COEP headers the relayer SDK's WASM requires.
 - **Unity:** `unity/` holds a post-hackathon Unity port **scaffold** — C#

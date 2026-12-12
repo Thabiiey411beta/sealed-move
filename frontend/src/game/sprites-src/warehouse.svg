@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="230" viewBox="0 0 380 230"><defs>
+<linearGradient id="whBody" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5f4027"/><stop offset="1" stop-color="#38240f"/></linearGradient>
+<linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#39415c"/><stop offset="1" stop-color="#171c2a"/></linearGradient>
+<linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#f0a83e"/></linearGradient>
+</defs>
+<ellipse cx="190" cy="222" rx="178" ry="9" fill="#000" opacity=".42"/>
+<rect x="26" y="84" width="328" height="134" fill="url(#whBody)"/>
+<line x1="30" y1="86" x2="30" y2="216" stroke="#000" stroke-opacity=".32" stroke-width="2"/><line x1="84" y1="86" x2="84" y2="216" stroke="#000" stroke-opacity=".32" stroke-width="2"/><line x1="138" y1="86" x2="138" y2="216" stroke="#000" stroke-opacity=".32" stroke-width="2"/><line x1="192" y1="86" x2="192" y2="216" stroke="#000" stroke-opacity=".32" stroke-width="2"/><line x1="246" y1="86" x2="246" y2="216" stroke="#000" stroke-opacity=".32" stroke-width="2"/><line x1="300" y1="86" x2="300" y2="216" stroke="#000" stroke-opacity=".32" stroke-width="2"/>
+<path d="M8,88 L190,22 L372,88 L348,88 L190,38 L32,88 Z" fill="url(#roofG)"/>
+<path d="M8,88 L190,22 L372,88" fill="none" stroke="#e879f9" stroke-opacity=".4" stroke-width="3"/>
+<rect x="150" y="40" width="80" height="10" rx="5" fill="#232b3e"/>
+
+<rect x="48" y="108" width="58" height="42" rx="5" fill="url(#winG)" stroke="#281808" stroke-width="3"/>
+<line x1="77" y1="108" x2="77" y2="150" stroke="#281808" stroke-width="3"/>
+<line x1="48" y1="129" x2="106" y2="129" stroke="#281808" stroke-width="3"/>
+<rect x="152" y="108" width="58" height="42" rx="5" fill="url(#winG)" stroke="#281808" stroke-width="3"/>
+<line x1="181" y1="108" x2="181" y2="150" stroke="#281808" stroke-width="3"/>
+<line x1="152" y1="129" x2="210" y2="129" stroke="#281808" stroke-width="3"/>
+<rect x="256" y="108" width="58" height="42" rx="5" fill="url(#winG)" stroke="#281808" stroke-width="3"/>
+<line x1="285" y1="108" x2="285" y2="150" stroke="#281808" stroke-width="3"/>
+<line x1="256" y1="129" x2="314" y2="129" stroke="#281808" stroke-width="3"/>
+<rect x="152" y="164" width="76" height="54" fill="#1d1005"/>
+<path d="M152,164 h76 M152,182 h76 M152,200 h76" stroke="#4a3016" stroke-width="3"/>
+<rect x="216" y="188" width="7" height="7" rx="3" fill="#f5c542"/>
+<text x="190" y="104" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="3" fill="#ffcd6e">SEALED WAREHOUSE</text>
+</svg>

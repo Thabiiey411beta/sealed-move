@@ -3,7 +3,7 @@
 **Headline: Sealed Miner**, a proper solo idle mining tycoon (7 production
 floors, managers, elevator/warehouse bottleneck chain, milestone
 multipliers, research, contracts, offline earnings, prestige) with an
-animated canvas mine scene — plus an FHE-encrypted on-chain vault
+PixiJS sprite mine scene (GSAP tweens, Web Audio SFX) — plus an FHE-encrypted on-chain vault
 (balance/hashpower/vein sealed; only the cash-out score revealed).
 **Secondary tab: Sealed Move**, encrypted rock · paper · scissors.
 Zama Protocol / FHEVM, **Ethereum Sepolia testnet only**, live at
@@ -202,3 +202,13 @@ frontend/
 - Draws consume a round (no replay); after 5 rounds the higher score
   wins and equal scores are a drawn game — the UI displays the
   contract's `winner`, including `address(0)` draws and cancelled rooms.
+
+## Sprite assets
+
+All scene entities are preloaded PixiJS Sprites. Masters are hand-authored
+SVG in `src/game/sprites-src/`; `scripts/make-sprites.py` rasterizes them to
+`public/sprites/*.png` (2x, transparent). Binary PNGs and self-hosted font
+woff2 files are deployed with the site; regenerate sprites with the script
+after cloning. Tap feedback is three-channel: pooled coin/glow particles +
+floating text, GSAP squash/micro-shake, and pitched Web Audio SFX
+(`src/game/sfx.ts`, mute toggle in the scene row).

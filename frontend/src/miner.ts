@@ -18,17 +18,16 @@ export const isMinerConfigured = /^0x[0-9a-fA-F]{40}$/.test(MINER_ADDRESS);
 export interface Rig {
   tier: number;
   name: string;
-  glyph: string;
   cost: number;
   power: number;
   blurb: string;
 }
 
 export const RIGS: Rig[] = [
-  { tier: 0, name: "GPU Rig", glyph: "🖥️", cost: 150, power: 25, blurb: "Six cards and a desk fan." },
-  { tier: 1, name: "ASIC Miner", glyph: "🧱", cost: 750, power: 150, blurb: "Loud, hot, relentless." },
-  { tier: 2, name: "Mining Farm", glyph: "🏭", cost: 4000, power: 900, blurb: "A warehouse that hums." },
-  { tier: 3, name: "Quantum Array", glyph: "⚛️", cost: 20000, power: 5000, blurb: "Physics is a suggestion." },
+  { tier: 0, name: "GPU Rig", cost: 150, power: 25, blurb: "Six cards and a desk fan." },
+  { tier: 1, name: "ASIC Miner", cost: 750, power: 150, blurb: "Loud, hot, relentless." },
+  { tier: 2, name: "Mining Farm", cost: 4000, power: 900, blurb: "A warehouse that hums." },
+  { tier: 3, name: "Quantum Array", cost: 20000, power: 5000, blurb: "Physics is a suggestion." },
 ];
 
 export const MINER_STATES = ["Not started", "Mining", "Awaiting cash-out reveal", "Cashed out"];

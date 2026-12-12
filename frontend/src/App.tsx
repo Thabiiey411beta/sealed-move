@@ -14,6 +14,9 @@ import {
 import { describeError, fetchGame, gameIdFromReceipt, getContract, type GameState } from "./contract";
 import { encryptMove, publicDecryptHandles } from "./fhe";
 import MinerApp from "./MinerApp";
+import { LockIcon, PaperIcon, PickIcon, RockIcon, ScissorsIcon, TrophyIcon, UnlockIcon, VaultIcon, WarnIcon } from "./icons";
+
+const MOVE_ICONS = [RockIcon, PaperIcon, ScissorsIcon];
 
 const ZERO = ZERO_ADDRESS;
 const short = (a: string) => (a && a !== ZERO ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—");
@@ -307,7 +310,7 @@ function DuelApp() {
     <>
       <header className="hero">
         <p className="eyebrow">Zama Protocol · FHEVM · Sepolia testnet</p>
-        <h1>🔒 Sealed Move — Duel Mode</h1>
+        <h1>Sealed <span className="grad">Move</span> — Duel Mode</h1>
         <p className="tagline">
           Best-of-5 rock · paper · scissors where neither player can see the other's move.
           Every move is FHE-encrypted in your browser before it touches the chain — the
@@ -315,7 +318,7 @@ function DuelApp() {
         </p>
         <div className="walletbar">
           {account ? (
-            <span className="pill ok">● {short(account)}{wrongNetwork ? " · wrong network" : " · Sepolia"}</span>
+            <span className="pill ok"><span className="dot" />{short(account)}{wrongNetwork ? " · wrong network" : " · Sepolia"}</span>
           ) : (
             <button className="primary" onClick={connect} disabled={busy !== ""}>
               {busy === "connect" ? "Connecting…" : "Connect wallet"}
@@ -390,7 +393,7 @@ function DuelApp() {
               <span className="pname">Player 1 {isP1 ? "(you)" : ""}</span>
               <span className="paddr">{short(game.player1)}</span>
               <span className="pscore">{game.score1}</span>
-              <span className="pmoved">{game.move1In ? "🔒 move sealed" : "… thinking"}</span>
+              <span className="pmoved">{game.move1In ? <><LockIcon size={13} /> move sealed</> : "thinking…"}</span>
             </div>
             <div className="vs">
               <span>Round {game.round}</span>
@@ -401,7 +404,7 @@ function DuelApp() {
               <span className="pname">Player 2 {isP2 ? "(you)" : ""}</span>
               <span className="paddr">{game.player2 === ZERO ? "waiting to join…" : short(game.player2)}</span>
               <span className="pscore">{game.score2}</span>
-              <span className="pmoved">{game.move2In ? "🔒 move sealed" : "… thinking"}</span>
+              <span className="pmoved">{game.move2In ? <><LockIcon size={13} /> move sealed</> : "thinking…"}</span>
             </div>
           </div>
           <div className="pips" aria-label="Score progress, first to 3">
@@ -419,10 +422,10 @@ function DuelApp() {
               {cancelled ? (
                 <>Room cancelled before an opponent joined. Create a new room whenever you're ready.</>
               ) : drawn ? (
-                <>🤝 Game over — it's a draw, {game.score1}–{game.score2}. Create a new room for a rematch.</>
+                <>Game over — it's a draw, {game.score1}–{game.score2}. Create a new room for a rematch.</>
               ) : winner ? (
                 <>
-                  🏆 Game over — {short(winner)} wins {game.score1}–{game.score2}
+                  Game over — {short(winner)} wins {game.score1}–{game.score2}
                   {winner.toLowerCase() === account.toLowerCase() ? " — that's you!" : ""}. Create a
                   new room for a rematch.
                 </>
@@ -444,13 +447,13 @@ function DuelApp() {
           ) : game.state === 2 ? (
             <>
               <p className="banner">
-                🔒 Both moves are sealed. The encrypted result is ready — anyone can trigger the
+                Both moves are sealed. The encrypted result is ready — anyone can trigger the
                 reveal: the Zama KMS publicly decrypts it and the proof is verified on-chain
                 before scores update. The moves themselves are never decrypted.
               </p>
               <div className="row">
                 <button className="primary big alt" onClick={reveal} disabled={!canPlay || busy !== ""}>
-                  {busy === "reveal" ? "Revealing…" : "Reveal round result"}
+                  <UnlockIcon size={18} />{busy === "reveal" ? "Revealing…" : "Reveal round result"}
                 </button>
               </div>
               {revealed && <p className="banner result">{revealed}</p>}
@@ -466,7 +469,7 @@ function DuelApp() {
                     onClick={() => setSelectedMove(m.value)}
                     disabled={!canPlay || busy !== "" || myMoved || !(isP1 || isP2)}
                   >
-                    <span className="glyph">{m.glyph}</span>
+                    {(() => { const MoveIcon = MOVE_ICONS[m.value]; return <MoveIcon size={38} />; })()}
                     <span>{m.name}</span>
                     <small>beats {m.beats}</small>
                   </button>
@@ -476,7 +479,7 @@ function DuelApp() {
                 <p className="hint">You're spectating — this wallet isn't a player in this game.</p>
               )}
               {myMoved && !bothMoved && (
-                <p className="banner">🔒 Your move is sealed. Waiting for your opponent to seal theirs…</p>
+                <p className="banner">Your move is sealed. Waiting for your opponent to seal theirs…</p>
               )}
               {!myMoved && oppMoved && (isP1 || isP2) && (
                 <p className="banner">Your opponent has sealed their move. Yours is still hidden from them — pick now.</p>
@@ -518,7 +521,7 @@ function DuelApp() {
       {(status || error || txHash) && (
         <section className="card slim" aria-live="polite">
           {status && <p className="status">{status}</p>}
-          {error && <p className="error">⚠ {error}</p>}
+          {error && <p className="error"><WarnIcon size={16} />{error}</p>}
           {txHash && (
             <p className="hint">
               Tx{" "}
@@ -546,21 +549,30 @@ function DuelApp() {
 export default function App() {
   const [mode, setMode] = useState<"miner" | "duel">("miner");
   return (
-    <main className="page">
-      <nav className="modetabs" aria-label="Game mode">
-        <button
-          className={mode === "miner" ? "modetab active" : "modetab"}
-          onClick={() => setMode("miner")}
-        >
-          ⛏️ Sealed Miner <small>solo tycoon</small>
-        </button>
-        <button
-          className={mode === "duel" ? "modetab active" : "modetab"}
-          onClick={() => setMode("duel")}
-        >
-          🔒 Sealed Move <small>duel mode</small>
-        </button>
-      </nav>
+    <main className={`page ${mode}`}>
+      <div className="topbar">
+        <div className="wordmark">
+          <span className="mark"><VaultIcon size={21} /></span>
+          <span>
+            Sealed Miner
+            <small>Confidential gaming · Zama FHEVM</small>
+          </span>
+        </div>
+        <nav className="modetabs" aria-label="Game mode">
+          <button
+            className={mode === "miner" ? "modetab active" : "modetab"}
+            onClick={() => setMode("miner")}
+          >
+            <PickIcon size={17} /> Sealed Miner <small>solo tycoon</small>
+          </button>
+          <button
+            className={mode === "duel" ? "modetab active" : "modetab"}
+            onClick={() => setMode("duel")}
+          >
+            <LockIcon size={16} /> Sealed Move <small>duel mode</small>
+          </button>
+        </nav>
+      </div>
       {mode === "miner" ? <MinerApp /> : <DuelApp />}
     </main>
   );

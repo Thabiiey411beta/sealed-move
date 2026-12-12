@@ -600,9 +600,9 @@ export const GAME_STATES = [
 ] as const;
 
 export const MOVES = [
-  { value: 0, name: "Rock", glyph: "✊", beats: "Scissors" },
-  { value: 1, name: "Paper", glyph: "✋", beats: "Rock" },
-  { value: 2, name: "Scissors", glyph: "✌", beats: "Paper" },
+  { value: 0, name: "Rock", beats: "Scissors" },
+  { value: 1, name: "Paper", beats: "Rock" },
+  { value: 2, name: "Scissors", beats: "Paper" },
 ] as const;
 
 export type MoveValue = (typeof MOVES)[number]["value"];

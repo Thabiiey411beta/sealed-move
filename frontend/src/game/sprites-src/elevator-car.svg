@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="116" viewBox="0 0 96 116"><defs>
+<linearGradient id="carG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#4a3520"/><stop offset="1" stop-color="#2b1d0e"/></linearGradient>
+</defs>
+<rect x="4" y="6" width="88" height="104" rx="9" fill="url(#carG)" stroke="#d8b36a" stroke-width="5"/>
+<line x1="18" y1="10" x2="18" y2="104" stroke="#d8b36a" stroke-opacity=".5" stroke-width="4"/><line x1="36" y1="10" x2="36" y2="104" stroke="#d8b36a" stroke-opacity=".5" stroke-width="4"/><line x1="54" y1="10" x2="54" y2="104" stroke="#d8b36a" stroke-opacity=".5" stroke-width="4"/><line x1="72" y1="10" x2="72" y2="104" stroke="#d8b36a" stroke-opacity=".5" stroke-width="4"/><circle cx="24" cy="92" r="9" fill="#d99a26"/><circle cx="38" cy="84" r="9" fill="#f5c542"/><circle cx="52" cy="92" r="9" fill="#d99a26"/><circle cx="66" cy="84" r="9" fill="#f5c542"/><circle cx="80" cy="92" r="9" fill="#d99a26"/>
+<rect x="4" y="6" width="88" height="16" rx="8" fill="#5a4632"/>
+<circle cx="48" cy="14" r="5.5" fill="#ffe9a8"/>
+</svg>

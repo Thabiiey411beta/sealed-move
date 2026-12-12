@@ -19,7 +19,6 @@
 export interface FloorDef {
   id: string;
   name: string;
-  glyph: string;
   blurb: string;
   baseCost: number;
   costGrowth: number;
@@ -32,13 +31,13 @@ export interface FloorDef {
 }
 
 export const FLOORS: FloorDef[] = [
-  { id: "pick", name: "Hand Pick Crew", glyph: "⛏️", blurb: "Picks, buckets and optimism.", baseCost: 15, costGrowth: 1.15, baseRate: 0.7, managerName: "Piet", managerTitle: "Shift Boss", managerCost: 180, color: "#c98a4b" },
-  { id: "gpu", name: "GPU Rig Floor", glyph: "🖥️", blurb: "Six cards and a desk fan, times a hundred.", baseCost: 420, costGrowth: 1.15, baseRate: 6, managerName: "Lerato", managerTitle: "Rig Wrangler", managerCost: 1600, color: "#5cc8ff" },
-  { id: "asic", name: "ASIC Hall", glyph: "🧱", blurb: "Loud, hot, relentless.", baseCost: 6500, costGrowth: 1.15, baseRate: 48, managerName: "Kabelo", managerTitle: "Hall Foreman", managerCost: 22000, color: "#ff9f5c" },
-  { id: "solar", name: "Solar Mining Farm", glyph: "☀️", blurb: "Free sun, expensive panels.", baseCost: 82000, costGrowth: 1.15, baseRate: 340, managerName: "Ayanda", managerTitle: "Farm Manager", managerCost: 280000, color: "#ffd60a" },
-  { id: "dc", name: "Data Centre", glyph: "🏢", blurb: "A warehouse that hums in B-flat.", baseCost: 980000, costGrowth: 1.15, baseRate: 2600, managerName: "Thandi", managerTitle: "Centre Director", managerCost: 3400000, color: "#7c5cff" },
-  { id: "quantum", name: "Quantum Vault", glyph: "⚛️", blurb: "Physics is a suggestion.", baseCost: 13000000, costGrowth: 1.15, baseRate: 19500, managerName: "Dr. Molefe", managerTitle: "Vault Keeper", managerCost: 45000000, color: "#2ee6a8" },
-  { id: "orbital", name: "Orbital Relay Mine", glyph: "🛰️", blurb: "Hashes from low Earth orbit.", baseCost: 195000000, costGrowth: 1.15, baseRate: 150000, managerName: "Zanele", managerTitle: "Flight Director", managerCost: 680000000, color: "#ff7ad9" },
+  { id: "pick", name: "Hand Pick Crew", blurb: "Picks, buckets and optimism.", baseCost: 15, costGrowth: 1.15, baseRate: 0.7, managerName: "Piet", managerTitle: "Shift Boss", managerCost: 180, color: "#c98a4b" },
+  { id: "gpu", name: "GPU Rig Floor", blurb: "Six cards and a desk fan, times a hundred.", baseCost: 420, costGrowth: 1.15, baseRate: 6, managerName: "Lerato", managerTitle: "Rig Wrangler", managerCost: 1600, color: "#5cc8ff" },
+  { id: "asic", name: "ASIC Hall", blurb: "Loud, hot, relentless.", baseCost: 6500, costGrowth: 1.15, baseRate: 48, managerName: "Kabelo", managerTitle: "Hall Foreman", managerCost: 22000, color: "#ff9f5c" },
+  { id: "solar", name: "Solar Mining Farm", blurb: "Free sun, expensive panels.", baseCost: 82000, costGrowth: 1.15, baseRate: 340, managerName: "Ayanda", managerTitle: "Farm Manager", managerCost: 280000, color: "#ffd60a" },
+  { id: "dc", name: "Data Centre", blurb: "A warehouse that hums in B-flat.", baseCost: 980000, costGrowth: 1.15, baseRate: 2600, managerName: "Thandi", managerTitle: "Centre Director", managerCost: 3400000, color: "#7c5cff" },
+  { id: "quantum", name: "Quantum Vault", blurb: "Physics is a suggestion.", baseCost: 13000000, costGrowth: 1.15, baseRate: 19500, managerName: "Dr. Molefe", managerTitle: "Vault Keeper", managerCost: 45000000, color: "#2ee6a8" },
+  { id: "orbital", name: "Orbital Relay Mine", blurb: "Hashes from low Earth orbit.", baseCost: 195000000, costGrowth: 1.15, baseRate: 150000, managerName: "Zanele", managerTitle: "Flight Director", managerCost: 680000000, color: "#ff7ad9" },
 ];
 
 export const MILESTONES = [10, 25, 50, 100, 200, 400];
@@ -46,7 +45,6 @@ export const MILESTONES = [10, 25, 50, 100, 200, 400];
 export interface UpgradeDef {
   id: string;
   name: string;
-  glyph: string;
   blurb: string;
   cost: number;
   /** human-readable unlock condition */
@@ -66,18 +64,18 @@ export interface Multipliers {
 }
 
 export const UPGRADES: UpgradeDef[] = [
-  { id: "picks2", name: "Reinforced Picks", glyph: "🔨", blurb: "Tap power x3.", cost: 350, unlockLabel: "Own 5 Hand Pick Crews", unlocked: (s) => s.units[0] >= 5, apply: (m) => { m.tap *= 3; } },
-  { id: "coffee", name: "Coffee & Rusks", glyph: "☕", blurb: "All production +50%.", cost: 2500, unlockLabel: "Earn 5K lifetime coins", unlocked: (s) => s.lifetimeCoins >= 5000, apply: (m) => { m.all *= 1.5; } },
-  { id: "gpu2", name: "Overclocked Cards", glyph: "🔥", blurb: "GPU Rig Floor output x2.", cost: 9000, unlockLabel: "Own 10 GPU Rig Floors", unlocked: (s) => s.units[1] >= 10, apply: (m) => { m.floor[1] *= 2; } },
-  { id: "night", name: "Night Shift Roster", glyph: "🌙", blurb: "Offline earnings rate 50% → 75%.", cost: 30000, unlockLabel: "Hire 2 managers", unlocked: (s) => s.managers.filter(Boolean).length >= 2, apply: (m) => { m.offlineRate = Math.max(m.offlineRate, 0.75); } },
-  { id: "asic2", name: "Immersion Cooling", glyph: "🧊", blurb: "ASIC Hall output x2.", cost: 160000, unlockLabel: "Own 10 ASIC Halls", unlocked: (s) => s.units[2] >= 10, apply: (m) => { m.floor[2] *= 2; } },
-  { id: "lift2", name: "Express Elevator Motors", glyph: "🛗", blurb: "Elevator capacity x2.", cost: 400000, unlockLabel: "Elevator level 3", unlocked: (s) => s.elevatorLevel >= 3, apply: (m) => { m.elevator *= 2; } },
-  { id: "solar2", name: "Sun-Tracking Panels", glyph: "🌻", blurb: "Solar Farm output x2.", cost: 1800000, unlockLabel: "Own 10 Solar Farms", unlocked: (s) => s.units[3] >= 10, apply: (m) => { m.floor[3] *= 2; } },
-  { id: "union", name: "Happy Crews, Full Bellies", glyph: "🍲", blurb: "All production x2.", cost: 6000000, unlockLabel: "Earn 10M lifetime coins", unlocked: (s) => s.lifetimeCoins >= 1e7, apply: (m) => { m.all *= 2; } },
-  { id: "dc2", name: "Liquid-Cooled Aisles", glyph: "💧", blurb: "Data Centre output x2.", cost: 25000000, unlockLabel: "Own 10 Data Centres", unlocked: (s) => s.units[4] >= 10, apply: (m) => { m.floor[4] *= 2; } },
-  { id: "vault2", name: "Cryogenic Vaults", glyph: "❄️", blurb: "Quantum Vault output x2. Offline cap 8h → 16h.", cost: 300000000, unlockLabel: "Own 5 Quantum Vaults", unlocked: (s) => s.units[5] >= 5, apply: (m) => { m.floor[5] *= 2; m.offlineCapHours = Math.max(m.offlineCapHours, 16); } },
-  { id: "gloves", name: "Golden Gloves", glyph: "🧤", blurb: "Tap power x5.", cost: 50000000, unlockLabel: "Tap 500 times", unlocked: (s) => s.taps >= 500, apply: (m) => { m.tap *= 5; } },
-  { id: "orbital2", name: "Laser Uplink", glyph: "📡", blurb: "Orbital Relay output x2.", cost: 4000000000, unlockLabel: "Own 5 Orbital Relays", unlocked: (s) => s.units[6] >= 5, apply: (m) => { m.floor[6] *= 2; } },
+  { id: "picks2", name: "Reinforced Picks", blurb: "Tap power x3.", cost: 350, unlockLabel: "Own 5 Hand Pick Crews", unlocked: (s) => s.units[0] >= 5, apply: (m) => { m.tap *= 3; } },
+  { id: "coffee", name: "Coffee & Rusks", blurb: "All production +50%.", cost: 2500, unlockLabel: "Earn 5K lifetime coins", unlocked: (s) => s.lifetimeCoins >= 5000, apply: (m) => { m.all *= 1.5; } },
+  { id: "gpu2", name: "Overclocked Cards", blurb: "GPU Rig Floor output x2.", cost: 9000, unlockLabel: "Own 10 GPU Rig Floors", unlocked: (s) => s.units[1] >= 10, apply: (m) => { m.floor[1] *= 2; } },
+  { id: "night", name: "Night Shift Roster", blurb: "Offline earnings rate 50% → 75%.", cost: 30000, unlockLabel: "Hire 2 managers", unlocked: (s) => s.managers.filter(Boolean).length >= 2, apply: (m) => { m.offlineRate = Math.max(m.offlineRate, 0.75); } },
+  { id: "asic2", name: "Immersion Cooling", blurb: "ASIC Hall output x2.", cost: 160000, unlockLabel: "Own 10 ASIC Halls", unlocked: (s) => s.units[2] >= 10, apply: (m) => { m.floor[2] *= 2; } },
+  { id: "lift2", name: "Express Elevator Motors", blurb: "Elevator capacity x2.", cost: 400000, unlockLabel: "Elevator level 3", unlocked: (s) => s.elevatorLevel >= 3, apply: (m) => { m.elevator *= 2; } },
+  { id: "solar2", name: "Sun-Tracking Panels", blurb: "Solar Farm output x2.", cost: 1800000, unlockLabel: "Own 10 Solar Farms", unlocked: (s) => s.units[3] >= 10, apply: (m) => { m.floor[3] *= 2; } },
+  { id: "union", name: "Happy Crews, Full Bellies", blurb: "All production x2.", cost: 6000000, unlockLabel: "Earn 10M lifetime coins", unlocked: (s) => s.lifetimeCoins >= 1e7, apply: (m) => { m.all *= 2; } },
+  { id: "dc2", name: "Liquid-Cooled Aisles", blurb: "Data Centre output x2.", cost: 25000000, unlockLabel: "Own 10 Data Centres", unlocked: (s) => s.units[4] >= 10, apply: (m) => { m.floor[4] *= 2; } },
+  { id: "vault2", name: "Cryogenic Vaults", blurb: "Quantum Vault output x2. Offline cap 8h → 16h.", cost: 300000000, unlockLabel: "Own 5 Quantum Vaults", unlocked: (s) => s.units[5] >= 5, apply: (m) => { m.floor[5] *= 2; m.offlineCapHours = Math.max(m.offlineCapHours, 16); } },
+  { id: "gloves", name: "Golden Gloves", blurb: "Tap power x5.", cost: 50000000, unlockLabel: "Tap 500 times", unlocked: (s) => s.taps >= 500, apply: (m) => { m.tap *= 5; } },
+  { id: "orbital2", name: "Laser Uplink", blurb: "Orbital Relay output x2.", cost: 4000000000, unlockLabel: "Own 5 Orbital Relays", unlocked: (s) => s.units[6] >= 5, apply: (m) => { m.floor[6] *= 2; } },
 ];
 
 export interface GoalDef {

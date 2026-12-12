@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="140" viewBox="0 0 250 140"><defs>
+<radialGradient id="sackG" cx=".35" cy=".3" r=".85">
+<stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#c98a1b"/></radialGradient>
+<linearGradient id="bedG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#4a5878"/><stop offset="1" stop-color="#28324a"/></linearGradient>
+<linearGradient id="cabG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5a6a90"/><stop offset="1" stop-color="#2e3850"/></linearGradient>
+</defs>
+<ellipse cx="122" cy="130" rx="112" ry="9" fill="#000" opacity=".42"/>
+<circle cx="42" cy="58" r="19" fill="url(#sackG)" stroke="#8a5f10" stroke-width="2"/><circle cx="76" cy="49" r="19" fill="url(#sackG)" stroke="#8a5f10" stroke-width="2"/><circle cx="110" cy="58" r="19" fill="url(#sackG)" stroke="#8a5f10" stroke-width="2"/><circle cx="144" cy="49" r="19" fill="url(#sackG)" stroke="#8a5f10" stroke-width="2"/>
+<rect x="14" y="62" width="142" height="48" rx="8" fill="url(#bedG)" stroke="#141a28" stroke-width="3"/>
+<path d="M14,78 h142 M14,94 h142" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
+<path d="M156,110 v-34 q0,-8 9,-8 h34 l26,24 q5,5 5,12 v6 Z" fill="url(#cabG)" stroke="#141a28" stroke-width="3"/>
+<path d="M168,76 h28 l20,19 h-48 Z" fill="#a0dcff" opacity=".9"/>
+<rect x="156" y="100" width="74" height="10" fill="#232b3e"/>
+<circle cx="52" cy="114" r="19" fill="#0c0e14"/><circle cx="52" cy="114" r="8" fill="#5a657f"/><circle cx="52" cy="114" r="3.4" fill="#c8d2e8"/>
+<circle cx="192" cy="114" r="19" fill="#0c0e14"/><circle cx="192" cy="114" r="8" fill="#5a657f"/><circle cx="192" cy="114" r="3.4" fill="#c8d2e8"/>
+<circle cx="228" cy="98" r="5" fill="#fff3c4"/>
+</svg>
