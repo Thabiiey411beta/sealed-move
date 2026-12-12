@@ -1,12 +1,18 @@
-# Sealed Move — Frontend
+# Sealed Miner — Frontend
 
-Encrypted rock · paper · scissors (best-of-5, first to 3) on the Zama
-Protocol / FHEVM, **Ethereum Sepolia testnet only**. Moves are FHE-encrypted
-in the browser; the contract judges ciphertext and only the round result is
-publicly decrypted.
+**Headline: Sealed Miner**, a proper solo idle mining tycoon (7 production
+floors, managers, elevator/warehouse bottleneck chain, milestone
+multipliers, research, contracts, offline earnings, prestige) with an
+animated canvas mine scene — plus an FHE-encrypted on-chain vault
+(balance/hashpower/vein sealed; only the cash-out score revealed).
+**Secondary tab: Sealed Move**, encrypted rock · paper · scissors.
+Zama Protocol / FHEVM, **Ethereum Sepolia testnet only**, live at
+https://sealed-move.vercel.app.
 
-Built for Newton's Zama Season 5 sprint (deadline Tue 15 Dec 2026 13:59 SAST).
-Nothing here is deployed or published — local build only.
+Game engine: `src/game/engine.ts` (pure logic); scene:
+`src/game/MineScene.tsx`; pacing check:
+`node scripts/simulate-pacing.mjs`. Unity port scaffold (not a build):
+`../unity/`.
 
 ## Run / build
 
@@ -189,9 +195,8 @@ frontend/
 
 ## Honest limitations
 
-- Not yet tested against a live contract or the live Sepolia relayer —
-  that needs the deployed contract + two funded testnet wallets.
-  Build, typecheck, and local preview serving are verified.
+- Live-proven on Sepolia 12 Dec 2026: full duel game (3–0) and full solo
+  miner loop (final score 10,970) through the real relayer.
 - No event subscriptions (4s polling instead) — simpler and robust for
   the sprint; fine at this scale.
 - Draws consume a round (no replay); after 5 rounds the higher score

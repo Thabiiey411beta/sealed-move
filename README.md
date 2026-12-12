@@ -10,14 +10,18 @@
 Built for the **Zama Developer Program Mainnet Season 5 — Confidential Gaming**
 special bounty. Deployed to **Sepolia testnet**.
 
-**Sealed Miner** is a single-player idle mining tycoon you can play instantly,
-solo, with one wallet — no opponent, no waiting room. Tap to mine, buy rigs
-(GPU Rig → ASIC Miner → Mining Farm → Quantum Array), watch your empire grow,
-and cash out for a final score. The twist: your **real** balance, hashpower,
-rig purchases and lucky-vein multiplier live **FHE-encrypted on-chain**.
-Rivals can see that you're mining; they can never scout your strategy.
-**Sealed Move**, an encrypted rock-paper-scissors duel, ships in the same
-frontend as a secondary mode.
+**Sealed Miner** is a proper single-player idle tycoon you can play
+instantly, solo — no opponent, no waiting room, wallet optional. Build
+seven production floors (Hand Pick Crew → GPU Rig Floor → ASIC Hall →
+Solar Farm → Data Centre → Quantum Vault → Orbital Relay Mine), hire
+managers to automate hauling, unclog the elevator/warehouse bottleneck
+chain, research upgrades, complete contracts, earn while you're away, and
+prestige for Sealed Shares. An animated mine scene shows miners working
+each floor and the elevator hauling ore to the warehouse. The twist: your
+**sealed vault** — balance, hashpower, rig purchases and lucky-vein
+multiplier — lives **FHE-encrypted on-chain**. Rivals can see that you're
+mining; they can never scout your strategy. **Sealed Move**, an encrypted
+rock-paper-scissors duel, ships in the same frontend as a secondary mode.
 
 ---
 
@@ -67,20 +71,47 @@ used to fake a score. The final score is recorded only after
 `FHE.checkSignatures` verifies the KMS decryption proof, so a forged
 cleartext cannot fake a leaderboard entry either.
 
-## How to play (solo, one wallet)
+## The idle tycoon (game layer)
 
-1. Open the live demo. The idle game is playable immediately, even with no
-   wallet (local demo mode).
-2. Connect a wallet on **Sepolia** with a little Sepolia test ETH for gas.
-3. **Start mining** — you get 200 starter coins, 10 hashpower, and a secret
+Researched against the genre's best (Idle Miner Tycoon, AdVenture
+Capitalist, Egg Inc, Cookie Clicker) and rebuilt as a real idle game, not
+a clicker:
+
+- **7 production floors**, geometric cost growth (~1.15x), buy x1/x10/x100/Max.
+- **Production chain with bottlenecks:** ore flows floor → elevator →
+  warehouse → coins. The elevator and warehouse are upgradeable caps; the
+  slowest link throttles income, exactly like Idle Miner's haul chain.
+- **Managers** (named, one per floor) automate hauling; without one you
+  collect a floor's stored ore by hand.
+- **Milestone multipliers:** output doubles at 10/25/50/100/200/400 units.
+- **Research tree** (12 upgrades with unlock conditions), **contracts**
+  (12 goals with coin rewards), tutorial hints.
+- **Offline earnings** from the automated chain (50% rate, 8h cap;
+  research raises both), claimed in a "while you were away" modal.
+- **Prestige:** cash out your empire for **Sealed Shares** (+3% production
+  each, permanent). When a sealed mine is running on-chain, prestige
+  cashes it out first and reveals its score with a KMS proof.
+- **Animated canvas mine scene** (miners, elevator car, warehouse, truck,
+  coin particles), big-number formatting (K/M/B/T/Qa/Qi), autosave,
+  mobile-first layout. Fully playable with no wallet.
+
+Pacing is simulation-verified (`frontend/scripts/simulate-pacing.mjs`,
+greedy active player): first manager ~1.4 min, GPU floor ~2.9 min, ASIC
+Hall ~9.4 min, prestige meaningful (40 shares) ~29 min.
+
+## How to play the sealed layer (solo, one wallet)
+
+1. Open the live demo and play the tycoon immediately — no wallet needed.
+2. Connect a wallet on **Sepolia** with a little Sepolia test ETH for gas,
+   open the **Vault** tab.
+3. **Start sealed mine** — 200 starter coins, 10 hashpower, and a secret
    lucky-vein multiplier (1x–4x) rolled under FHE.
-4. **Buy a GPU Rig** (150 coins). The tier is encrypted in your browser;
-   affordability is checked on ciphertext.
+4. **Buy a GPU Rig** (150 vault coins). The tier is encrypted in your
+   browser; affordability is checked on ciphertext.
 5. Wait ~30 seconds, **claim yield**, then **decrypt your vault** — only
    your wallet can user-decrypt your balance and hashpower.
-6. Grow through ASICs, farms and quantum arrays, then **cash out**: only
-   your final score is publicly decrypted and proof-verified on-chain.
-   Restart any time with a fresh vein.
+6. **Cash out** (or prestige from the Goals tab): only your final score
+   is publicly decrypted and proof-verified on-chain.
 
 Proven live on Sepolia with one wallet (12 Dec 2026): start → encrypted
 GPU purchase → claim (vault user-decrypted: 3,410 coins / 35 hashpower) →
@@ -103,10 +134,20 @@ just read the first move and counter it; here, that is impossible.
   `@fhevm/hardhat-plugin` 0.4.2. `contracts/SealedMiner.sol` (tycoon) and
   `contracts/SealedMove.sol` (duel).
 - **Frontend:** Vite + React + TypeScript + ethers 6,
-  `@zama-fhe/relayer-sdk` pinned to exactly 0.4.1. Instant local idle loop
-  (tap, tick, shop, milestones) reconciled against the encrypted vault via
-  claim / user-decrypt / cash-out actions with honest pending states.
-  Served with COOP/COEP headers the relayer SDK's WASM requires.
+  `@zama-fhe/relayer-sdk` pinned to exactly 0.4.1. The idle-tycoon engine
+  is pure TypeScript (`frontend/src/game/engine.ts`: floors, managers,
+  bottleneck chain, research, goals, prestige, offline earnings) with an
+  animated canvas mine scene (`MineScene.tsx`); the encrypted vault is
+  reconciled via claim / user-decrypt / cash-out with honest pending
+  states. Served with COOP/COEP headers the relayer SDK's WASM requires.
+- **Unity:** `unity/` holds a post-hackathon Unity port **scaffold** — C#
+  scripts mirroring the game systems (economy, managers, prestige,
+  offline earnings, save, FHE vault bridge interface). It is **not** a
+  Unity build: no Unity was available on the build VM and license +
+  WebGL module + wallet JS-bridge could not reliably ship before the
+  deadline, so the same systems ship in the browser where the relayer
+  SDK already works. See `unity/README.md` for the honest status and
+  port plan.
 - **Tests:** 14 FHEVM-mock tests (7 miner + 7 duel): yield math with secret
   vein inference, encrypted-tier buys, insufficient-funds no-op, player
   isolation, accrual cap, forged-proof rejection, all duel matchups,
@@ -141,9 +182,10 @@ are never committed.
   the local idle layer exists so the game still feels instant. ACL grants
   can take a few seconds to propagate to the relayer after a transaction —
   the frontend retries user-decryption patiently.
-- **Local estimate vs. vault:** the ticking counter assumes no vein
-  multiplier, so the real vault grows 1x–4x faster than the estimate.
-  Decrypting the vault syncs the display to reality.
+- **Local tycoon vs. vault:** tycoon coins are the local game layer
+  (saved in your browser); the encrypted vault is the sealed score layer.
+  They are deliberately separate — local play can never fake an on-chain
+  score, and the UI labels them as such.
 - **Metadata is public:** who mines, when they transact, and final scores
   are visible. Balances, hashpower, purchases and vein luck are not.
 - **Accrual cap:** yield accrues for at most 8 hours per claim.

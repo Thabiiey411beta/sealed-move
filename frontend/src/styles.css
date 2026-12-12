@@ -136,3 +136,76 @@ footer { color: var(--muted); font-size: 13.5px; line-height: 1.6; text-align: c
 .rigglyph { font-size: 38px; }
 .rigmain { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 180px; }
 @media (max-width: 560px) { .coinrow { justify-content: center; text-align: center; } }
+
+/* Proper idle tycoon */
+.hero.compact { margin-bottom: 14px; }
+.hero.compact h1 { font-size: clamp(32px, 6vw, 48px); }
+.hud {
+  position: sticky; top: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  background: rgba(11,14,26,.92); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 10px 14px; margin-bottom: 14px;
+}
+.huditem { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hudlabel { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.huditem strong { font-size: clamp(15px, 3.4vw, 21px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.huditem strong small { color: var(--ok); font-size: 12px; }
+.hudcoins { color: var(--accent); }
+.scenecard { padding: 12px; }
+.minescene {
+  width: 100%; height: 460px; display: block; border-radius: 14px;
+  cursor: pointer; touch-action: manipulation;
+}
+.scenerow { display: flex; gap: 14px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.scenerow .grow { flex: 1; min-width: 200px; }
+.tapbtn.small { width: 104px; height: 104px; font-size: 36px; }
+.tapbtn.small span { font-size: 11px; padding: 0 8px; text-align: center; }
+.gametabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.gametab { flex: 1; min-width: 96px; padding: 12px 8px; border-radius: 14px; font-size: 15px; }
+.gametab.active { background: var(--accent); color: #161300; border-color: var(--accent); }
+.panelhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.panelhead h2 { margin: 0; }
+.qtytoggle { display: flex; gap: 4px; }
+.qty { padding: 7px 13px; border-radius: 999px; font-size: 13px; }
+.qty.active { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.floors { display: grid; gap: 10px; }
+.floorcard {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  border: 1px solid var(--border); border-left: 5px solid var(--border);
+  border-radius: 16px; padding: 12px 14px; background: rgba(0,0,0,.2);
+}
+.floorcard.locked { opacity: .55; }
+.floorcard.chain { border-left-color: var(--accent); }
+.floorglyph { font-size: 32px; width: 44px; text-align: center; }
+.floormain { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 190px; }
+.floormain .units { color: var(--accent); }
+.floorbtns { display: flex; flex-direction: column; gap: 6px; }
+.warnline { color: var(--warn); font-size: 13px; }
+.progress.slimbar { height: 6px; margin: 6px 0 2px; }
+.prestigebox {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  border: 1px solid var(--accent2); background: rgba(124,92,255,.12);
+  border-radius: 16px; padding: 16px; margin-bottom: 14px;
+}
+.modalback {
+  position: fixed; inset: 0; z-index: 50; background: rgba(4,6,14,.78);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.modal {
+  background: linear-gradient(180deg, var(--card2), var(--card));
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 26px; max-width: 440px; width: 100%; text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+.modal h2 { margin-top: 0; }
+.modal p { color: var(--muted); line-height: 1.55; }
+.offlineamount { font-size: 44px; font-weight: 800; color: var(--accent); margin: 10px 0 18px; }
+.modal .row { justify-content: center; }
+@media (max-width: 560px) {
+  .hud { grid-template-columns: repeat(2, 1fr); }
+  .minescene { height: 420px; }
+  .gametab { min-width: 30%; font-size: 13.5px; padding: 11px 4px; }
+  .floorbtns { flex-direction: row; width: 100%; }
+  .floorbtns button { flex: 1; }
+}
