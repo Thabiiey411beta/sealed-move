@@ -13,13 +13,14 @@ import {
 } from "./config";
 import { describeError, fetchGame, gameIdFromReceipt, getContract, type GameState } from "./contract";
 import { encryptMove, publicDecryptHandles } from "./fhe";
+import MinerApp from "./MinerApp";
 
 const ZERO = ZERO_ADDRESS;
 const short = (a: string) => (a && a !== ZERO ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—");
 
 type Busy = "" | "connect" | "create" | "join" | "encrypt" | "submit" | "reveal" | "load" | "cancel" | "timeout";
 
-export default function App() {
+function DuelApp() {
   const [account, setAccount] = useState<string>("");
   const [chainId, setChainId] = useState<number | null>(null);
   const [hasWallet] = useState(() => typeof window !== "undefined" && Boolean(window.ethereum));
@@ -303,10 +304,10 @@ export default function App() {
   );
 
   return (
-    <main className="page">
+    <>
       <header className="hero">
         <p className="eyebrow">Zama Protocol · FHEVM · Sepolia testnet</p>
-        <h1>🔒 Sealed Move</h1>
+        <h1>🔒 Sealed Move — Duel Mode</h1>
         <p className="tagline">
           Best-of-5 rock · paper · scissors where neither player can see the other's move.
           Every move is FHE-encrypted in your browser before it touches the chain — the
@@ -538,6 +539,29 @@ export default function App() {
           only — never use a wallet holding real funds.
         </p>
       </footer>
+    </>
+  );
+}
+
+export default function App() {
+  const [mode, setMode] = useState<"miner" | "duel">("miner");
+  return (
+    <main className="page">
+      <nav className="modetabs" aria-label="Game mode">
+        <button
+          className={mode === "miner" ? "modetab active" : "modetab"}
+          onClick={() => setMode("miner")}
+        >
+          ⛏️ Sealed Miner <small>solo tycoon</small>
+        </button>
+        <button
+          className={mode === "duel" ? "modetab active" : "modetab"}
+          onClick={() => setMode("duel")}
+        >
+          🔒 Sealed Move <small>duel mode</small>
+        </button>
+      </nav>
+      {mode === "miner" ? <MinerApp /> : <DuelApp />}
     </main>
   );
 }

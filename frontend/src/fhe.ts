@@ -36,6 +36,27 @@ type FhevmInstance = {
     abiEncodedClearValues: string;
     decryptionProof: string;
   }>;
+  generateKeypair: () => { publicKey: string; privateKey: string };
+  createEIP712: (
+    publicKey: string,
+    contractAddresses: string[],
+    startTimestamp: number,
+    durationDays: number,
+  ) => {
+    domain: Record<string, unknown>;
+    types: Record<string, unknown>;
+    message: Record<string, unknown>;
+  };
+  userDecrypt: (
+    handles: { handle: string; contractAddress: string }[],
+    privateKey: string,
+    publicKey: string,
+    signature: string,
+    contractAddresses: string[],
+    userAddress: string,
+    startTimestamp: number,
+    durationDays: number,
+  ) => Promise<Record<string, unknown>>;
 };
 
 let instancePromise: Promise<FhevmInstance> | null = null;
@@ -96,4 +117,68 @@ export async function publicDecryptHandles(handles: string[]): Promise<{
     abiEncodedClearValues: result.abiEncodedClearValues,
     decryptionProof: result.decryptionProof,
   };
+}
+
+/** Encrypt a rig tier (0-3) bound to contract + user, so observers
+ *  cannot tell which rig was bought — or whether it succeeded. */
+export async function encryptTier(
+  contractAddress: string,
+  userAddress: string,
+  tier: number,
+): Promise<{ handle: string; inputProof: string }> {
+  const fhevm = await getInstance();
+  const encrypted = await fhevm
+    .createEncryptedInput(contractAddress, userAddress)
+    .add8(tier)
+    .encrypt();
+  if (!encrypted.handles[0]) throw new Error("Encryption returned no handle.");
+  return {
+    handle: hexlify(encrypted.handles[0]),
+    inputProof: hexlify(encrypted.inputProof),
+  };
+}
+
+/**
+ * User-decrypt the player's OWN vault handles (balance + hashpower).
+ * The contract ACLs those handles to the player only; the relayer
+ * requires an EIP-712 signature from the player's wallet proving it.
+ * Nobody else can do this for your handles. ACL grants can take a few
+ * seconds to propagate after a transaction — callers should retry.
+ */
+export async function userDecryptVault(
+  contractAddress: string,
+  userAddress: string,
+  handles: string[],
+  signTypedData: (
+    domain: Record<string, unknown>,
+    types: Record<string, unknown>,
+    value: Record<string, unknown>,
+  ) => Promise<string>,
+): Promise<Record<string, bigint>> {
+  const fhevm = await getInstance();
+  const keypair = fhevm.generateKeypair();
+  const startTimestamp = Math.floor(Date.now() / 1000);
+  const durationDays = 1;
+  const eip712 = fhevm.createEIP712(
+    keypair.publicKey,
+    [contractAddress],
+    startTimestamp,
+    durationDays,
+  );
+  const types = { ...eip712.types } as Record<string, unknown>;
+  delete types.EIP712Domain;
+  const signature = await signTypedData(eip712.domain, types, eip712.message);
+  const result = await fhevm.userDecrypt(
+    handles.map((handle) => ({ handle, contractAddress })),
+    keypair.privateKey,
+    keypair.publicKey,
+    signature.replace(/^0x/, ""),
+    [contractAddress],
+    userAddress,
+    startTimestamp,
+    durationDays,
+  );
+  const out: Record<string, bigint> = {};
+  for (const [handle, value] of Object.entries(result)) out[handle] = BigInt(value as never);
+  return out;
 }

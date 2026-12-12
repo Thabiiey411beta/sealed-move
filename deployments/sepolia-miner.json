@@ -1,0 +1,29 @@
+{
+  "network": "sepolia",
+  "contract": "SealedMiner",
+  "address": "0x8Bc7c6Fd2a60e8b3027B435b1607b05D05FD321d",
+  "deployTx": "0x78e09d2ce64025642843e568e8f7f44a5d48dbdbe92cb164af30b8a1491a4cee",
+  "deployer": "0x0945dB7bdeAbCf03cbD52D8Cb97e3629CBc7e8D5",
+  "block": 12322150,
+  "etherscan": "https://sepolia.etherscan.io/address/0x8Bc7c6Fd2a60e8b3027B435b1607b05D05FD321d",
+  "demoRun": {
+    "player": "0x0945dB7bdeAbCf03cbD52D8Cb97e3629CBc7e8D5",
+    "note": "Full solo loop, one wallet. First userDecrypt hit ACL propagation lag; retry succeeded (balance 3410, hashpower 35).",
+    "startTx": "0x82dd533a06793170957f6866a4fb044a3e9b8c7741b1dc7233f83cda33f5e8a7",
+    "buyRigTx": "0xaaba026cc9983d620fdd5483f41a8f5cf030b7ab8a208ad5ecf5f06f9a9298e5",
+    "claimTx1": "0x5b17e425d77a8083ab6adbbe08c1ba0f59fd5831d0991a2824852d51e021aa57",
+    "vaultAfterClaim1": {
+      "balance": "3410",
+      "hashpower": "35"
+    },
+    "claimTx2": "0x1e88f261ba774b48df0e93db225392077580be38f0e0b14170005312a12e2aba",
+    "vaultAfterClaim2": {
+      "balance": "10130",
+      "hashpower": "35"
+    },
+    "cashOutTx": "0x05c89eeed97fc685db3dec5accc86cc1f254d08dfd01325731ff746bbe2e6409",
+    "finalScore": "10970",
+    "finalizeTx": "0x8d87a4e22c5b74d452c19fc0492facab2d8840e6704a979532d48fba4e3ff922",
+    "ethAfter": "0.02999999353476972"
+  }
+}

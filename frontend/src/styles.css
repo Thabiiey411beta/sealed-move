@@ -97,3 +97,42 @@ footer { color: var(--muted); font-size: 13.5px; line-height: 1.6; text-align: c
   .move { flex-direction: row; justify-content: center; padding: 14px; }
   .move .glyph { font-size: 32px; }
 }
+
+/* Sealed Miner */
+.modetabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
+.modetab { padding: 12px 20px; border-radius: 999px; font-size: 16px; }
+.modetab small { color: var(--muted); font-weight: 400; }
+.modetab.active { background: var(--accent); color: #161300; border-color: var(--accent); }
+.modetab.active small { color: #5a4d00; }
+.coinrow { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.coinlabel { color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+.estimate { font-weight: 400; font-size: 13px; }
+.coinbalance { font-size: clamp(44px, 9vw, 68px); font-weight: 800; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tapwrap { position: relative; }
+.tapbtn {
+  width: 150px; height: 150px; border-radius: 50%; font-size: 54px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: radial-gradient(circle at 35% 30%, #ffe45e, var(--accent) 55%, #c9a400);
+  color: #161300; border: 3px solid #8a7200;
+  box-shadow: 0 14px 34px rgba(255,214,10,.28);
+  animation: tapbounce .25s ease;
+}
+.tapbtn span { font-size: 14px; font-weight: 800; }
+.tapbtn:active { transform: scale(.94); }
+@keyframes tapbounce { 0% { transform: scale(.95); } 100% { transform: scale(1); } }
+.floater {
+  position: absolute; top: -6px; transform: translateX(-50%);
+  color: var(--ok); font-weight: 800; pointer-events: none;
+  animation: floatup .9s ease-out forwards;
+}
+@keyframes floatup { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -56px); } }
+.progress { height: 10px; border-radius: 999px; background: rgba(255,255,255,.07); margin: 18px 0 6px; overflow: hidden; }
+.progressbar { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 999px; transition: width .3s ease; }
+.rigs { display: grid; gap: 12px; }
+.rig {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; background: rgba(0,0,0,.2);
+}
+.rigglyph { font-size: 38px; }
+.rigmain { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 180px; }
+@media (max-width: 560px) { .coinrow { justify-content: center; text-align: center; } }
