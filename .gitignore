@@ -1,0 +1,13 @@
+node_modules/
+artifacts/
+cache/
+fhevmTemp/
+.env
+*.key
+frontend/node_modules/
+frontend/dist/
+.env.*
+!.env.example
+frontend/.env.*
+!frontend/.env.example
+.vercel/

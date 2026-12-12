@@ -1,0 +1,55 @@
+{
+  "network": "sepolia",
+  "address": "0x2A424cdE1c4Bf6D5e3FEDcd4e5778f48953421E4",
+  "deployTx": "0xd08fefba341634dc31dc3b0a0ab6400ddd5c9fe4ac81afcfbc1706537a4438c7",
+  "deployer": "0x0945dB7bdeAbCf03cbD52D8Cb97e3629CBc7e8D5",
+  "block": 12322007,
+  "etherscan": "https://sepolia.etherscan.io/address/0x2A424cdE1c4Bf6D5e3FEDcd4e5778f48953421E4",
+  "fundingTx": "0x1a53958642d95d9bb871458451d6ac1cdd76eb95466d3840d155155e1c60fb45",
+  "player2": "0xDea8c9f07dE55f27f7b99E182E0A881823e4E05A",
+  "player2FundingTx": "0x785813684be1e9c25d489f80adb6327b0774079130983117098976b74e6ef8db",
+  "demoGame": {
+    "gameId": 0,
+    "score": "3-0",
+    "winner": "0x0945dB7bdeAbCf03cbD52D8Cb97e3629CBc7e8D5",
+    "state": "Finished",
+    "createTx": "0x4b81f6b0dde5b2829ec9320124113d69964ddecf2a4e77a59df7b6de90d66c12",
+    "joinTx": "0xbeb32a5f2f48daf230c3eb5b8410af6a8333d01260ad1c149c3224149fa2e2a9",
+    "rounds": [
+      {
+        "round": 1,
+        "moves": "rock vs scissors",
+        "submitTx": [
+          "0x053aced2f82a03320ab8127c1fde56d7c96b14ba2ebb03c2830c10099c01c4fb",
+          "0x8cddb0c1a3f6adfb12c3dddbdfb8b4796b006531731504e1351fcd8e56533baa"
+        ],
+        "result": 1,
+        "finalizeTx": "0xf9fd3596b6f97bc43b5d1fb50feb8d619afcea32a58e05f075f4e585dfbb07f9"
+      },
+      {
+        "round": 2,
+        "moves": "paper vs rock",
+        "submitTx": [
+          "0x4466128bc66f3f50292a8b35d5448fbe984a20bcaed86338c44399597acc6725",
+          "0xbc3abf2214418b4350f71031a5308a89affdc7d8b7f3441fec1cc64a45556aba"
+        ],
+        "result": 1,
+        "finalizeTx": "0x936299ba713b16fa3857f2dda5fd6fd256c2f14fb629e6c4f5c11a4a61794bc6"
+      },
+      {
+        "round": 3,
+        "moves": "scissors vs paper",
+        "submitTx": [
+          "0xe968652d639f5bb4c7dcdbdbc75744c35b0dcb20a998af72c21818ee35464955",
+          "0x51f907a3a915145ced9cf41b9b680fc6767524dcc09effc765bdc69377675e3f"
+        ],
+        "result": 1,
+        "finalizeTx": "0x28adcf74d106607fc14ff45999e1856f31b5edb0efe13604bc57158b25024ab4"
+      }
+    ]
+  },
+  "balancesAfterDemoEth": {
+    "deployer": "0.029999995445384222",
+    "player2": "0.019999752319552344"
+  }
+}
