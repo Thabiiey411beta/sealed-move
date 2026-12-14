@@ -4,11 +4,15 @@
 **Miner contract (Sepolia):** `0x8Bc7c6Fd2a60e8b3027B435b1607b05D05FD321d` — [Etherscan Sepolia](https://sepolia.etherscan.io/address/0x8Bc7c6Fd2a60e8b3027B435b1607b05D05FD321d)
 **Duel contract (Sepolia):** `0x2A424cdE1c4Bf6D5e3FEDcd4e5778f48953421E4` — [Etherscan Sepolia](https://sepolia.etherscan.io/address/0x2A424cdE1c4Bf6D5e3FEDcd4e5778f48953421E4)
 **Repository:** https://github.com/Thabiiey411beta/sealed-move
+**Pitch deck (9 slides):** [sealed-move.vercel.app/sealed-miner-pitch-deck.pdf](https://sealed-move.vercel.app/sealed-miner-pitch-deck.pdf) (source: [docs/pitch-deck-source.html](docs/pitch-deck-source.html))
 **Video pitch:** _coming with the Season 5 submission_
 **X post:** _coming with the Season 5 submission_
 
 Built for the **Zama Developer Program Mainnet Season 5 — Confidential Gaming**
 special bounty. Deployed to **Sepolia testnet**.
+
+> This is an independent developer project built with the Zama Protocol. It is
+> not affiliated with, endorsed by, or sponsored by Zama.
 
 **Sealed Miner** is a proper single-player idle tycoon you can play
 instantly, solo — no opponent, no waiting room, wallet optional. Build

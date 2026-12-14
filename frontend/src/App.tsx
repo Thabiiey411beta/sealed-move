@@ -574,6 +574,12 @@ export default function App() {
         </nav>
       </div>
       {mode === "miner" ? <MinerApp /> : <DuelApp />}
+      <footer>
+        <p>
+          This is an independent developer project built with the Zama Protocol. It is not
+          affiliated with, endorsed by, or sponsored by Zama.
+        </p>
+      </footer>
     </main>
   );
 }
