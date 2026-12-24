@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sealed Miner — Base Sepolia</title>
+<style>
+  :root{--bg:#070b14;--panel:#0e1626;--line:#1d2c47;--txt:#e8eefc;--mut:#8fa3c8;--acc:#ffb020;--acc2:#2ee6a8;--bad:#ff5d73}
+  *{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#14264a,var(--bg));color:var(--txt);font-family:Inter,system-ui,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1100px;margin:auto}
+  h1{font-size:22px;margin:0;letter-spacing:.5px}h1 span{color:var(--acc)}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut);font-size:12px}
+  button{background:linear-gradient(180deg,#ffc44d,var(--acc));border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;color:#1a1200}
+  button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  main{max-width:1100px;margin:auto;padding:0 20px 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel),#0a1220);border:1px solid var(--line);border-radius:16px;padding:16px}
+  #stage{width:100%;height:340px;border-radius:12px;overflow:hidden;background:#0a1424;position:relative}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .stat{background:#0a1424;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat b{display:block;font-size:18px}.stat small{color:var(--mut)}
+  .rigs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rig{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0a1424}
+  .rig b{color:var(--acc2)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mut{color:var(--mut);font-size:13px;line-height:1.5}
+  #log{font-size:12px;color:var(--mut);max-height:140px;overflow:auto}
+  .float{position:absolute;font-weight:800;color:var(--acc);pointer-events:none;text-shadow:0 2px 8px #000}
+  .wide{grid-column:1/-1}
+  .tabs{display:flex;gap:8px;margin:12px 0}
+  .tab{background:transparent;color:var(--mut);border:1px solid var(--line)}
+  .tab.on{background:linear-gradient(180deg,#ffc44d,var(--acc));color:#1a1200;border-color:transparent}
+  table.book{width:100%;border-collapse:collapse;font-size:14px}
+  table.book th{color:var(--mut);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+  table.book td{padding:7px 8px;border-bottom:1px solid #14213c;position:relative}
+  .depth{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,230,168,.16),transparent);transform-origin:left;pointer-events:none}
+  .price{color:var(--acc2);font-weight:800}
+  .mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:820px){.mstats{grid-template-columns:repeat(2,1fr)}}
+  input{background:#0a1424;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px;width:130px}
+  label{color:var(--mut);font-size:13px;display:flex;flex-direction:column;gap:4px}
+  .flash{animation:flash 1s ease-out}
+  @keyframes flash{0%{background:rgba(255,176,32,.35)}100%{background:transparent}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SEALED <span>MINER</span></h1>
+  <div class="row" style="margin:0">
+    <span class="badge" id="mode">Demo mode — no wallet</span>
+    <button id="connect">Connect wallet</button>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <div id="stage"></div>
+    <div class="stats">
+      <div class="stat"><small>SHARD balance</small><b id="ore">20</b></div>
+      <div class="stat"><small>Hashpower</small><b id="hp">10</b></div>
+      <div class="stat"><small>Pending yield</small><b id="pending">0</b></div>
+      <div class="stat"><small>Streak</small><b id="streak">0 days</b></div>
+    <div class="stat"><small>Drill Charges</small><b id="charges">0</b></div>
+    <div class="stat"><small>Boost</small><b id="boost">none</b></div>
+    </div>
+    <div class="row">
+      <button id="tap">Mine (tap)</button>
+      <button id="claim" class="ghost">Claim yield</button>
+      <button id="checkin" class="ghost">Daily check-in</button>
+      <button id="cashout" class="ghost">Cash out (reveal vein)</button>
+      <button id="usecharge" class="ghost">Burn 1 Drill Charge (+50% yield, 1h)</button>
+    </div>
+    <p class="mut">Base Sepolia testnet. SHARD and test ETH have no real-money value and nothing here promises earnings.
+    SHARD is capped at 21,000,000 forever. Creator fee 2.5% on rig buys, marketplace trades and cash-outs — split 40% creator, 30% season pool, 20% Deep Vein Reserve, 10% burned. One sixth of mining rewards feed the Reserve; each cash-out rolls 1-in-500 to win it all.
+    Your lucky vein (1x–4x) stays sealed until cash-out.</p>
+    <div id="log"></div>
+  </section>
+  <section class="card">
+    <h3 style="margin-top:0">Rig shop</h3>
+    <div class="rigs" id="rigs"></div>
+    <h3>Daily quests</h3>
+    <p class="mut" id="quests">Claim yield · Buy a rig · Check in · Marketplace trade — 1 SHARD each, once per day.</p>
+    <h3>Season</h3>
+    <p class="mut" id="season">Season rewards pool is funded by 30% of every creator fee. Top 10 cash-out scores split it 30/20/15/10/8/6/5/3/2/1%.</p>
+  </section>
+  <section class="card wide" id="market">
+    <h3 style="margin-top:0">Drill Charge Marketplace <span class="badge" id="market-mode">Demo book — simulated, no real trades</span></h3>
+    <p class="mut">Grinders earn Drill Charges from mining (max 9 produced per day), competitors burn them for +50% yield
+    (+100% in the season finale). List free, sell max 9 per day, priced in USDC. Creator fee 2.5% on every trade,
+    split 50% creator treasury / 50% buyback reserve that burns bought charges. Cheapest, oldest listings fill first.</p>
+    <div class="mstats">
+      <div class="stat"><small>Last price (USDC)</small><b id="m-last">—</b></div>
+      <div class="stat"><small>Best ask</small><b id="m-best">—</b></div>
+      <div class="stat"><small>Your charges</small><b id="m-charges">0</b></div>
+      <div class="stat"><small>Sold today / 9 cap</small><b id="m-sold">0</b></div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="buy">Buy</button>
+      <button class="tab" data-tab="sell">Sell</button>
+      <button class="tab" data-tab="mine">My listings</button>
+    </div>
+    <div id="tab-buy">
+      <table class="book"><thead><tr><th>Price (USDC)</th><th>Charges</th><th>Seller</th><th></th></tr></thead>
+      <tbody id="asks"></tbody></table>
+      <h4>Recent trades</h4>
+      <div id="trades" class="mut">No trades yet.</div>
+    </div>
+    <div id="tab-sell" style="display:none">
+      <div class="row" style="align-items:flex-end">
+        <label>Charges to sell<input id="sell-qty" type="number" min="1" max="99" value="3"></label>
+        <label>Price each (USDC)<input id="sell-price" type="number" min="0.01" step="0.01" value="1.78"></label>
+        <button id="list-btn">List free</button>
+      </div>
+      <p class="mut" id="sell-note">You keep 97.5% of every sale. Charges escrow while listed; cancel returns them in full.</p>
+    </div>
+    <div id="tab-mine" style="display:none">
+      <table class="book"><thead><tr><th>Price (USDC)</th><th>Remaining</th><th>Status</th><th></th></tr></thead>
+      <tbody id="my-listings"></tbody></table>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
