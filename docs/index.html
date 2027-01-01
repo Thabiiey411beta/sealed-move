@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sealed Miner — Everyone digs. Yours stays sealed.</title>
+<meta name="description" content="Idle mining tycoon on Base Sepolia testnet. Your lucky vein stays sealed until cash-out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0714;--panel:#17102a;--panel2:#1f1638;--line:#34265c;--txt:#f4efff;--mut:#a99bd0;--gold:#ffb020;--mint:#2ee6a8;--bad:#ff5d73;--teal:#37e0c8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1000px 520px at 50% -8%,#2a1a52,var(--ink) 62%);color:var(--txt);font-family:Inter,system-ui,sans-serif;padding-bottom:92px}
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(11,7,20,.78);border-bottom:1px solid rgba(255,255,255,.07)}
+.hwrap{max-width:1120px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo{font-family:Fraunces,serif;font-weight:900;letter-spacing:.04em;font-size:20px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:10px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(23,16,42,.85);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+button{font-family:inherit;background:linear-gradient(180deg,#ffc44d,var(--gold));border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;color:#241300;box-shadow:0 6px 18px rgba(255,176,32,.25);transition:transform .12s}
+button:active{transform:scale(.96)}
+button.ghost{background:rgba(31,22,56,.9);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:auto;padding:16px}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.55);background:#120b24}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:560px;min-height:300px;cursor:pointer;touch-action:manipulation}
+#stage img.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#stage canvas{position:absolute;inset:0}
+.hero-copy{z-index:3;position:absolute;left:0;right:0;top:0;padding:26px 28px;pointer-events:none;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--teal)}
+h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(38px,7vw,72px);line-height:.98;margin:8px 0 6px}
+h1 em{color:var(--gold)}
+.sub{color:#e6dcff;font-size:clamp(13px,2vw,16px);max-width:520px;line-height:1.45}
+.hero-badges{z-index:3;position:absolute;top:18px;right:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tap-hint{z-index:3;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);pointer-events:none}
+.combo{z-index:3;position:absolute;bottom:58px;left:50%;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--gold);text-shadow:0 2px 12px #000;opacity:0}
+.miner-dom{position:absolute;width:36px;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7));animation:bob .7s ease-in-out infinite alternate;z-index:2}
+@keyframes bob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-5px) rotate(5deg)}}
+.float{position:absolute;font-weight:900;color:var(--gold);pointer-events:none;text-shadow:0 2px 10px #000;z-index:5;font-family:"IBM Plex Mono",monospace}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero-copy{padding:16px}.sub{display:none}
+.hwrap{flex-wrap:wrap}.logo{font-size:17px}#live-count{font-size:11px}header button{padding:9px 13px}
+.hero-badges{top:auto;bottom:52px;right:10px}.hero-badges .pill{font-size:10.5px;padding:5px 9px}
+h1{font-size:34px}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.stat small{color:var(--mut);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(18px,3vw,26px);margin-top:4px}
+.bar{height:8px;background:#0d0820;border-radius:99px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:99px;transition:width .5s ease}
+.ringwrap{display:flex;align-items:center;gap:12px}
+.ring{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:12px;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#0d0820 0)}
+.ring i{width:42px;height:42px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1 1 150px;padding:15px}
+#tap{font-size:17px}
+h2{font-family:Fraunces,serif;font-size:clamp(26px,4vw,38px);margin:6px 0 4px}
+.mut{color:var(--mut);font-size:13.5px;line-height:1.6}
+#log{font-size:12.5px;color:var(--mut);max-height:150px;overflow:auto;margin-top:12px}
+#log div{padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.rigs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(max-width:640px){.rigs{grid-template-columns:1fr}}
+.rig{border:1px solid var(--line);border-radius:20px;padding:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));display:flex;gap:14px;align-items:center}
+.rig img{width:84px;height:63px;image-rendering:pixelated;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.rig h3{margin:0 0 4px}.rig .owned{color:var(--mint);font-family:"IBM Plex Mono",monospace;font-weight:700}
+.quest{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.quest .st{font-size:12px;font-weight:800;color:var(--mut)}.quest.done .st{color:var(--mint)}
+table.book{width:100%;border-collapse:collapse;font-size:14px}
+table.book th{color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+table.book td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.06);position:relative}
+.depth{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,230,168,.16),transparent);transform-origin:left;pointer-events:none}
+.price{color:var(--mint);font-weight:800;font-family:"IBM Plex Mono",monospace}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{background:transparent;color:var(--mut);border:1px solid var(--line);box-shadow:none}
+.tab.on{background:linear-gradient(180deg,#ffc44d,var(--gold));color:#241300}
+input{background:#0d0820;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;width:140px;font-family:inherit}
+label{color:var(--mut);font-size:13px;display:flex;flex-direction:column;gap:5px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.lb div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-family:"IBM Plex Mono",monospace}
+.lb .you{color:var(--gold);font-weight:700}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;display:flex;gap:4px;background:rgba(18,11,36,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.6);max-width:calc(100vw - 20px)}
+nav button{background:transparent;color:var(--mut);box-shadow:none;padding:11px 18px}
+nav button.on{background:linear-gradient(180deg,#ffc44d,var(--gold));color:#241300}
+#toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-16px);z-index:60;background:#241547;border:1px solid var(--gold);color:var(--txt);border-radius:16px;padding:13px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#ceremony{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(5,2,14,.82);backdrop-filter:blur(6px)}
+#ceremony.on{display:grid}
+.cer-card{text-align:center;padding:36px;max-width:92vw}
+.cer-card img{width:120px;image-rendering:pixelated;filter:drop-shadow(0 0 34px rgba(255,176,32,.65))}
+.cer-card h2{font-size:52px;color:var(--gold)}
+.flash{animation:flash 1s ease-out}@keyframes flash{0%{background:rgba(255,176,32,.35)}100%{background:transparent}}
+.skel{opacity:.55}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="logo"><small>Base Sepolia testnet</small>SEALED <span>MINER</span></div>
+  <span class="pill"><span class="dot"></span><span id="live-count">61 miners digging</span></span>
+  <button id="connect">Connect wallet</button>
+</div></header>
+<div id="toast" role="status"></div>
+<div id="ceremony"><div class="cer-card">
+  <img data-asset="ore" alt="">
+  <div class="eyebrow" id="cer-eyebrow">Vein revealed</div>
+  <h2 id="cer-title">3x</h2>
+  <p class="mut" id="cer-body"></p>
+  <button id="cer-close">Keep digging</button>
+</div></div>
+<main>
+<section class="view on" id="view-mine">
+  <div class="hero">
+    <div id="stage" aria-label="Tap the mine to dig">
+      <img class="fallback" data-asset="mine-bg" alt="Pixel-art mine cross-section with tunnels, ladders and torch light">
+      <div class="hero-copy">
+        <div class="eyebrow">Confidential idle mining</div>
+        <h1>Everyone digs.<br><em>Yours stays sealed.</em></h1>
+        <p class="sub">Your lucky vein, 1x to 4x, is committed on-chain and hidden until cash-out. Tap the rock, build rigs, burn Drill Charges.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="pill" id="mode">Demo mode — no wallet, nothing real</span>
+        <span class="pill" id="hash-pill">10 H/s</span>
+      </div>
+      <div class="combo" id="combo"></div>
+      <div class="tap-hint pill">Tap the mine to dig</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card stat"><small>SHARD balance</small><b id="ore">20</b><div class="bar"><i id="ore-bar"></i></div></div>
+    <div class="card stat"><small>Pending yield</small><b id="pending">0</b><div class="bar"><i id="pending-bar"></i></div></div>
+    <div class="card stat"><small>Hashpower</small><b id="hp">10</b><div class="mut" id="hp-note">Base pickaxe</div></div>
+    <div class="card stat"><div class="ringwrap"><div class="ring" id="charge-ring"><i id="charges">3</i></div><div><small>Drill Charges</small><div class="mut" id="charge-note">Next charge progress</div></div></div></div>
+    <div class="card stat"><small>Streak</small><b id="streak">0 days</b><div class="bar"><i id="streak-bar"></i></div></div>
+    <div class="card stat"><small>Boost</small><b id="boost">none</b><div class="mut">Burn a charge for +50%, 1h</div></div>
+  </div>
+  <div class="actions">
+    <button id="tap">Mine</button>
+    <button id="claim" class="ghost">Claim yield</button>
+    <button id="checkin" class="ghost">Daily check-in</button>
+    <button id="usecharge" class="ghost">Burn Drill Charge</button>
+    <button id="cashout" class="ghost">Cash out — reveal vein</button>
+    <button id="startmining" class="ghost" style="display:none">Start mining on-chain (seal vein)</button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="eyebrow">How the seal works</div>
+    <p class="mut">Base Sepolia testnet. SHARD and test ETH have no real-money value and nothing here promises earnings.
+    SHARD is capped at 21,000,000 forever. Creator fee 2.5% on rig buys, marketplace trades and cash-outs — split 40% creator, 30% season pool, 20% Deep Vein Reserve, 10% burned. One sixth of mining rewards feed the Reserve; each cash-out rolls 1-in-500 to win it all.</p>
+    <div id="log" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="view" id="view-rigs">
+  <div class="eyebrow">Rig shop</div><h2>Build your hashpower</h2>
+  <p class="mut">Rigs are bought with SHARD. 2.5% creator fee split 40/30/20/10 creator, season, reserve, burn. ROI shown at current demo yield rate.</p>
+  <div class="rigs" id="rigs"></div>
+  <div class="card" style="margin-top:14px"><div class="eyebrow">Daily quests</div><div id="quests"></div></div>
+</section>
+
+<section class="view" id="view-market">
+  <div class="eyebrow">Drill Charge Marketplace</div><h2>Trading terminal</h2>
+  <p class="mut"><span class="pill" id="market-mode">Demo book — simulated, no real trades</span></p>
+  <p class="mut">Grinders earn Drill Charges from mining (max 9 produced per day), competitors burn them for +50% yield (+100% in the season finale). List free, sell max 9 per day, priced in USDC. Creator fee 2.5% on every trade. Cheapest, oldest listings fill first.</p>
+  <div class="grid">
+    <div class="card stat"><small>Last price (USDC)</small><b id="m-last">—</b></div>
+    <div class="card stat"><small>Best ask</small><b id="m-best">—</b></div>
+    <div class="card stat"><small>Your charges</small><b id="m-charges">0</b></div>
+    <div class="card stat"><small>Sold today / 9 cap</small><b id="m-sold">0</b></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="tabs">
+      <button class="tab on" data-tab="buy">Buy</button>
+      <button class="tab" data-tab="sell">Sell</button>
+      <button class="tab" data-tab="mine">My listings</button>
+    </div>
+    <div id="tab-buy">
+      <table class="book"><thead><tr><th>Price (USDC)</th><th>Charges</th><th>Seller</th><th></th></tr></thead>
+      <tbody id="asks"><tr><td colspan="4" class="mut skel">Loading order book…</td></tr></tbody></table>
+      <h3>Recent trades</h3><div id="trades" class="mut">No trades yet.</div>
+    </div>
+    <div id="tab-sell" style="display:none">
+      <div class="row">
+        <label>Charges to sell<input id="sell-qty" type="number" min="1" max="99" value="3"></label>
+        <label>Price each (USDC)<input id="sell-price" type="number" min="0.01" step="0.01" value="1.78"></label>
+        <button id="list-btn">List free</button>
+      </div>
+      <p class="mut" id="sell-note">You keep 97.5% of every sale. Charges escrow while listed; cancel returns them in full.</p>
+    </div>
+    <div id="tab-mine" style="display:none">
+      <table class="book"><thead><tr><th>Price (USDC)</th><th>Remaining</th><th>Status</th><th></th></tr></thead>
+      <tbody id="my-listings"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-season">
+  <div class="eyebrow">Season</div><h2>Deep Vein Season</h2>
+  <p class="mut" id="season">Season rewards pool is funded by 30% of every creator fee. Top 10 cash-out scores split it 30/20/15/10/8/6/5/3/2/1%.</p>
+  <div class="grid">
+    <div class="card stat"><small>Season pool (demo)</small><b id="pool">0 SHARD</b></div>
+    <div class="card stat"><small>Deep Vein Reserve (demo)</small><b id="reserve">0 SHARD</b></div>
+    <div class="card stat"><small>Your score</small><b id="score">0</b></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="eyebrow">Leaderboard — demo miners</div><div class="lb" id="leaderboard"></div></div>
+  <div class="card" style="margin-top:14px"><div class="eyebrow">Daily quests</div><div id="quests2"></div></div>
+</section>
+</main>
+<nav aria-label="Game">
+  <button data-view="mine" class="on">Mine</button>
+  <button data-view="rigs">Rigs</button>
+  <button data-view="market">Market</button>
+  <button data-view="season">Season</button>
+</nav>
+<script src="vendor/pixi.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="assets-data.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
